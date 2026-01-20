@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+
+  <!-- ================= BASE LINK ================= -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.5 0.38 0.15"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.5 0.38 0.15"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="12.0"/>
+      <inertia
+        ixx="0.3" ixy="0.0" ixz="0.0"
+        iyy="0.3" iyz="0.0"
+        izz="0.3"/>
+    </inertial>
+  </link>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Gold</material>
+  </gazebo>
+
+  <!-- ================= ELECTRONICS BOX ================= -->
+  <link name="electronics_box">
+    <visual>
+      <geometry>
+        <box size="0.18 0.18 0.10"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="electronics_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="electronics_box"/>
+    <origin xyz="0 0 0.125"/>
+  </joint>
+
+  <gazebo reference="electronics_box">
+    <material>Gazebo/Chrome</material>
+  </gazebo>
+
+  <!-- ================= LEFT WHEEL ================= -->
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.02"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.001" ixy="0.0" ixz="0.0"
+        iyy="0.001" iyz="0.0"
+        izz="0.001"/>
+    </inertial>
+  </link>
+
+  <gazebo reference="left_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.19 -0.025"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ================= RIGHT WHEEL ================= -->
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.02"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.001" ixy="0.0" ixz="0.0"
+        iyy="0.001" iyz="0.0"
+        izz="0.001"/>
+    </inertial>
+  </link>
+
+  <gazebo reference="right_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.19 -0.025"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ================= CASTERS ================= -->
+  <link name="front_caster">
+    <visual><geometry><sphere radius="0.02"/></geometry></visual>
+    <collision><geometry><sphere radius="0.02"/></geometry></collision>
+    <inertial><mass value="0.2"/></inertial>
+  </link>
+
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin xyz="0.20 0 -0.06"/>
+  </joint>
+
+  <gazebo reference="front_caster"><material>Gazebo/Turquoise</material></gazebo>
+
+  <link name="rear_caster">
+    <visual><geometry><sphere radius="0.02"/></geometry></visual>
+    <collision><geometry><sphere radius="0.02"/></geometry></collision>
+    <inertial><mass value="0.2"/></inertial>
+  </link>
+
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster"/>
+    <origin xyz="-0.20 0 -0.06"/>
+  </joint>
+
+  <gazebo reference="rear_caster"><material>Gazebo/Turquoise</material></gazebo>
+
+  <!-- ================= DIFF DRIVE ================= -->
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.38</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <cmd_vel_topic>cmd_vel</cmd_vel_topic>
+      <publish_odom>true</publish_odom>
+    </plugin>
+  </gazebo>
+
+</robot>
+
